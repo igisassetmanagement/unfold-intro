@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNFOLD — 공간과 금융에 대한 이지스적 생각</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --uf-blue: #4A4BFE;
+      --uf-blue-light: #EBEBFF;
+      --uf-blue-mid: #c5c5ff;
+      --uf-black: #000000;
+      --uf-gray3: #999999;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      color: #111;
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .uf-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── NAV ── */
+    .uf-nav-bar {
+      background: #fff;
+    }
+    .uf-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 2px solid #000;
+      margin-bottom: 0;
+    }
+    .uf-logo-img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .uf-nav-meta {
+      font-size: 11px;
+      color: #999;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── HERO ── */
+    .uf-hero {
+      background: var(--uf-blue);
+      padding: 4rem 2rem;
+      margin: 0 -2rem;
+    }
+    .uf-hero-inner { max-width: 800px; margin: 0 auto; }
+    .uf-hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--uf-blue-mid);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+    .uf-hero-headline {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .uf-hero-headline span { color: var(--uf-blue-mid); }
+    .uf-hero-desc {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.82);
+      max-width: 540px;
+      margin-bottom: 2.25rem;
+      font-weight: 400;
+      word-break: keep-all;
+    }
+    .uf-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--uf-blue);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 24px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .uf-hero-cta:hover { background: var(--uf-blue-light); }
+
+    /* ── STATS ── */
+    .uf-statsbar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--uf-black);
+      margin: 0 -2rem 4rem;
+    }
+    .uf-stat {
+      padding: 1.75rem 1.5rem;
+      border-right: 1px solid #333;
+    }
+    .uf-stat:last-child { border-right: none; }
+    .uf-stat-num {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--uf-blue);
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .uf-stat-label {
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* ── SECTION ── */
+    .uf-section { margin-bottom: 4rem; }
+    .uf-sec-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--uf-blue);
+      border-bottom: 2px solid var(--uf-blue);
+      padding-bottom: 3px;
+      margin-bottom: 1.25rem;
+    }
+    .uf-sec-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--uf-black);
+    }
+    .uf-sec-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #555;
+      word-break: keep-all;
+    }
+
+    /* ── PILLARS ── */
+    .uf-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1.5px solid var(--uf-black);
+      margin-top: 2rem;
+      overflow: hidden;
+    }
+    .uf-pillar {
+      padding: 1.75rem 1.5rem;
+      border-right: 1.5px solid var(--uf-black);
+    }
+    .uf-pillar:last-child { border-right: none; }
+    .uf-pillar-letter {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--uf-blue);
+      margin-bottom: 0.5rem;
+    }
+    .uf-pillar-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .uf-pillar-body {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.65;
+    }
+
+    /* ── TARGET ── */
+    .uf-target-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--uf-black);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .uf-target-item {
+      padding: 1.75rem 1.5rem;
+      border-right: 1.5px solid var(--uf-black);
+    }
+    .uf-target-item:last-child { border-right: none; }
+    .uf-target-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--uf-blue);
+      color: #fff;
+      padding: 3px 8px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .uf-target-item p { font-size: 14px; line-height: 1.8; color: #444; word-break: keep-all; }
+    .uf-target-item strong { color: var(--uf-black); font-weight: 700; }
+
+    /* ── TOPICS ── */
+    .uf-topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1.5px solid var(--uf-black);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .uf-topic {
+      padding: 1.75rem 1.5rem;
+      border-right: 1.5px solid var(--uf-black);
+    }
+    .uf-topic:last-child { border-right: none; }
+    .uf-topic-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--uf-blue);
+      padding: 3px 8px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .uf-topic-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+    .uf-topic-examples {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.85;
+    }
+
+    /* ── PARTNERS ── */
+    .uf-partners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1.5rem 0;
+    }
+    .uf-partner-chip {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border: 1.5px solid var(--uf-black);
+      background: #fff;
+      color: var(--uf-black);
+    }
+    .uf-partner-chip.blue {
+      background: var(--uf-blue);
+      border-color: var(--uf-blue);
+      color: #fff;
+    }
+
+    /* ── PROCESS ── */
+    .uf-process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1.5px solid var(--uf-black);
+      overflow: hidden;
+      margin-top: 1.25rem;
+    }
+    .uf-step {
+      padding: 1.5rem 1.25rem;
+      border-right: 1.5px solid var(--uf-black);
+    }
+    .uf-step:last-child { border-right: none; }
+    .uf-step-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--uf-blue);
+      margin-bottom: 8px;
+    }
+    .uf-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .uf-step-body {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ── CHANNELS ── */
+    .uf-channels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--uf-black);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .uf-channel {
+      padding: 1.5rem;
+      border-right: 1.5px solid var(--uf-black);
+      border-bottom: 1.5px solid var(--uf-black);
+    }
+    .uf-channel:nth-child(2) { border-right: none; }
+    .uf-channel:nth-child(3) { border-bottom: none; }
+    .uf-channel:nth-child(4) { border-right: none; border-bottom: none; }
+    .uf-channel-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .uf-channel-handle { font-size: 12px; color: var(--uf-blue); font-weight: 600; margin-bottom: 0.75rem; }
+    .uf-channel-desc { font-size: 13px; color: #666; line-height: 1.65; }
+
+    /* ── TRAFFIC ── */
+    .uf-traffic {
+      background: var(--uf-blue);
+      padding: 2rem 2rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .uf-traffic-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--uf-blue-mid);
+      margin-bottom: 0.5rem;
+    }
+    .uf-traffic-bars { flex: 1; min-width: 220px; }
+    .uf-traffic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .uf-traffic-row:last-child { margin-bottom: 0; }
+    .uf-traffic-key { font-size: 12px; color: rgba(255,255,255,0.75); width: 130px; flex-shrink: 0; }
+    .uf-traffic-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.15); }
+    .uf-traffic-bar-fill { height: 100%; background: #fff; }
+    .uf-traffic-pct { font-size: 12px; font-weight: 700; color: #fff; width: 32px; text-align: right; }
+
+    /* ── ROADMAP ── */
+    .uf-roadmap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--uf-black);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .uf-road-item {
+      padding: 1.75rem 1.5rem;
+      border-right: 1.5px solid var(--uf-black);
+      border-bottom: 1.5px solid var(--uf-black);
+    }
+    .uf-road-item:nth-child(2) { border-right: none; }
+    .uf-road-item:nth-child(3) { border-bottom: none; }
+    .uf-road-item:nth-child(4) { border-right: none; border-bottom: none; }
+    .uf-road-num { font-size: 11px; font-weight: 700; color: var(--uf-blue); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .uf-road-title { font-size: 15px; font-weight: 700; margin-bottom: 0.5rem; }
+    .uf-road-body { font-size: 13px; color: #666; line-height: 1.65; word-break: keep-all; }
+
+    /* ── CLOSING ── */
+    .uf-closing {
+      background: #000;
+      padding: 4rem 2rem;
+      text-align: center;
+      margin: 1rem -2rem 0;
+    }
+    .uf-closing-inner { max-width: 800px; margin: 0 auto; }
+    .uf-closing-quote {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .uf-closing-quote span { color: #c5c5ff; }
+    .uf-closing-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #4A4BFE;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 16px 44px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      margin-bottom: 2.25rem;
+      transition: background-color 0.15s;
+    }
+    .uf-closing-cta:hover { background-color: #6364ff; }
+    .uf-closing-contact {
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 0.04em;
+      line-height: 2;
+    }
+    .uf-closing-contact a {
+      color: #c5c5ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .uf-closing-contact a:hover { color: #fff; }
+
+    /* ── FOOTER ── */
+    .uf-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-top: 1.5px solid var(--uf-black);
+      margin-top: 0;
+    }
+    .uf-footer span { font-size: 12px; color: var(--uf-gray3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .uf-hero-headline { font-size: 36px; }
+      .uf-pillars, .uf-topics { grid-template-columns: 1fr; }
+      .uf-pillar, .uf-topic { border-right: none; border-bottom: 1.5px solid var(--uf-black); }
+      .uf-pillar:last-child, .uf-topic:last-child { border-bottom: none; }
+      .uf-process { grid-template-columns: 1fr 1fr; }
+      .uf-step:nth-child(2) { border-right: none; }
+      .uf-step:nth-child(3), .uf-step:nth-child(4) { border-top: 1.5px solid var(--uf-black); }
+      .uf-statsbar { grid-template-columns: 1fr; }
+      .uf-stat { border-right: none; border-bottom: 1px solid #333; }
+      .uf-stat:last-child { border-bottom: none; }
+      .uf-roadmap, .uf-target-grid { grid-template-columns: 1fr; }
+      .uf-target-item, .uf-road-item { border-right: none; }
+      .uf-road-item:nth-child(odd) { border-bottom: 1.5px solid var(--uf-black); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="uf-nav-bar">
+<div class="uf-wrap">
+
+  <!-- NAV -->
+  <nav class="uf-nav">
+    <img class="uf-logo-img" src="data:image/jpeg;base64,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" alt="UNFOLD">
+    <span class="uf-nav-meta">by IGIS Asset Management</span>
+  </nav>
+
+</div>
+</div>
+
+<!-- HERO (full-width) -->
+<section class="uf-hero">
+  <div class="uf-hero-inner uf-wrap">
+    <p class="uf-hero-eyebrow">공간과 금융에 대한 이지스적 생각</p>
+    <h1 class="uf-hero-headline">금융과 공간,<br><span>지식을 펼치다</span></h1>
+    <p class="uf-hero-desc">이지스자산운용의 철학과 전문성을 콘텐츠로 전달하는 공식 브랜드 플랫폼입니다.<br>복잡한 금융과 투자 개념을 전문적이면서도 따뜻한 톤으로 전달합니다.</p>
+    <a href="https://blog.igisam.com" target="_blank" class="uf-hero-cta">blog.igisam.com 방문하기 →</a>
+  </div>
+</section>
+
+<!-- STATS (full-width) -->
+<div class="uf-wrap">
+  <div class="uf-statsbar">
+    <div class="uf-stat">
+      <div class="uf-stat-num">+188%</div>
+      <div class="uf-stat-label">방문자 수 성장<br>2023 → 2025</div>
+    </div>
+    <div class="uf-stat">
+      <div class="uf-stat-num">+146%</div>
+      <div class="uf-stat-label">페이지뷰 성장<br>2023 → 2025</div>
+    </div>
+    <div class="uf-stat">
+      <div class="uf-stat-num">45%</div>
+      <div class="uf-stat-label">검색 유입 비율<br>안정적 Organic 구조</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="uf-section">
+    <span class="uf-sec-label">플랫폼 소개</span>
+    <h2 class="uf-sec-title">B2B 콘텐츠의 새로운 기준</h2>
+    <p class="uf-sec-body">B2B 마케팅은 기능과 성과 중심에서 벗어나, 비전과 가치 중심의 브랜디드 콘텐츠로 진화하고 있습니다. UNFOLD는 이 변화를 선도하며 기업의 철학과 전문성을 스토리로 전환하는 B2B 콘텐츠 플랫폼의 역할을 수행합니다.</p>
+    <div class="uf-pillars">
+      <div class="uf-pillar">
+        <div class="uf-pillar-letter">Insight</div>
+        <div class="uf-pillar-title">신뢰 기반 전문성</div>
+        <div class="uf-pillar-body">업계 인사이트와 분석으로 독자의 신뢰를 쌓습니다</div>
+      </div>
+      <div class="uf-pillar">
+        <div class="uf-pillar-letter">Influence</div>
+        <div class="uf-pillar-title">스토리텔링</div>
+        <div class="uf-pillar-body">공감과 브랜드 인지도를 동시에 확산합니다</div>
+      </div>
+      <div class="uf-pillar">
+        <div class="uf-pillar-letter">Impact</div>
+        <div class="uf-pillar-title">비즈니스 임팩트</div>
+        <div class="uf-pillar-body">일관된 메시지로 실질적인 성과를 만듭니다</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET -->
+  <section class="uf-section">
+    <span class="uf-sec-label">대상 &amp; 운영 콘셉트</span>
+    <div class="uf-target-grid">
+      <div class="uf-target-item">
+        <span class="uf-target-tag">타깃</span>
+        <p>기관투자자, 파트너사, 업계 관계자, 예비 인재 등 <strong>고관여 B2B 타깃</strong>에 집중합니다</p>
+      </div>
+      <div class="uf-target-item">
+        <span class="uf-target-tag">운영 방식</span>
+        <p><strong>뉴스룸 + 인사이트 저널리즘</strong> 채널로 대체투자의 복잡한 구조를 쉽게 해석합니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section class="uf-section">
+    <span class="uf-sec-label">콘텐츠 카테고리</span>
+    <h2 class="uf-sec-title">세 가지 시선으로<br>전달하는 이야기</h2>
+    <div class="uf-topics">
+      <div class="uf-topic">
+        <span class="uf-topic-tag">공간</span>
+        <p class="uf-topic-title">도시와 공간의 미래</p>
+        <p class="uf-topic-examples">오사카 대규모 공원의 이유<br>플레이스메이킹의 세계적 화두<br>서울형 15분 도시의 전략</p>
+      </div>
+      <div class="uf-topic">
+        <span class="uf-topic-tag">금융</span>
+        <p class="uf-topic-title">글로벌 자본시장 인사이트</p>
+        <p class="uf-topic-examples">투자대가들의 2025년 전망<br>CRE 국내 부동산 변곡점<br>헬스케어 리츠와 고령화 투자</p>
+      </div>
+      <div class="uf-topic">
+        <span class="uf-topic-tag">IGIS</span>
+        <p class="uf-topic-title">이지스의 사람과 프로젝트</p>
+        <p class="uf-topic-examples">공채에서 이지스가 보는 것<br>원그로브 초대형 랜드마크<br>팩토리얼: 3세대 오피스</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION -->
+  <section class="uf-section">
+    <span class="uf-sec-label">제작 방식</span>
+    <h2 class="uf-sec-title">다양한 파트너와<br>함께 만듭니다</h2>
+    <p class="uf-sec-body">외부 필자, CP사, 이지스 내부 전문가들이 협업합니다. 각자의 시선이 모여 하나의 이야기가 완성되는 것이 UNFOLD만의 방식입니다.</p>
+    <div class="uf-partners">
+      <span class="uf-partner-chip blue">IGIS 브랜드커뮤니케이션</span>
+      <span class="uf-partner-chip">교수 · 애널리스트 · 건축가</span>
+      <span class="uf-partner-chip">머니네버슬립 · 더 헤르츠</span>
+      <span class="uf-partner-chip">이지스자산운용 임직원</span>
+    </div>
+    <div class="uf-process">
+      <div class="uf-step">
+        <div class="uf-step-num">01</div>
+        <div class="uf-step-title">기획 &amp; 취재</div>
+        <div class="uf-step-body">시장 리서치 아이디어 도출</div>
+      </div>
+      <div class="uf-step">
+        <div class="uf-step-num">02</div>
+        <div class="uf-step-title">작성</div>
+        <div class="uf-step-body">스토리 구성 원고 작성</div>
+      </div>
+      <div class="uf-step">
+        <div class="uf-step-num">03</div>
+        <div class="uf-step-title">검수</div>
+        <div class="uf-step-body">내부 검토 내용 검수</div>
+      </div>
+      <div class="uf-step">
+        <div class="uf-step-num">04</div>
+        <div class="uf-step-title">디자인 &amp; 홍보</div>
+        <div class="uf-step-body">카드뉴스 SNS 배포</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="uf-section">
+    <span class="uf-sec-label">배포 채널</span>
+    <h2 class="uf-sec-title">채널별 전략으로<br>독자를 만납니다</h2>
+    <div class="uf-channels">
+      <div class="uf-channel">
+        <div class="uf-channel-name">UNFOLD 웹사이트</div>
+        <div class="uf-channel-handle">blog.igisam.com</div>
+        <div class="uf-channel-desc">검색 기반 유입을 중심으로 안정적인 Organic 트래픽 성장세를 이어가고 있습니다</div>
+      </div>
+      <div class="uf-channel">
+        <div class="uf-channel-name">인스타그램</div>
+        <div class="uf-channel-handle">@unfold_by_igis</div>
+        <div class="uf-channel-desc">카드뉴스 기반 게시물과 타깃팅 광고로 사이트 유입을 확대합니다</div>
+      </div>
+      <div class="uf-channel">
+        <div class="uf-channel-name">링크드인</div>
+        <div class="uf-channel-handle">igisam</div>
+        <div class="uf-channel-desc">전문가 네트워크 대상 콘텐츠 미러링으로 리드 전환을 유도합니다</div>
+      </div>
+      <div class="uf-channel">
+        <div class="uf-channel-name">유입 구조 (2025)</div>
+        <div class="uf-channel-handle">트래픽 분석</div>
+        <div class="uf-channel-desc">Organic Search 45% · Direct/Referral 27% · Paid Social 28%</div>
+      </div>
+    </div>
+    <div class="uf-traffic">
+      <div style="flex-shrink:0">
+        <div class="uf-traffic-label">유입 경로</div>
+        <div style="font-size:32px;font-weight:800;color:#fff;line-height:1;letter-spacing:-0.02em">2025</div>
+      </div>
+      <div class="uf-traffic-bars">
+        <div class="uf-traffic-row">
+          <span class="uf-traffic-key">Organic Search</span>
+          <div class="uf-traffic-bar-wrap"><div class="uf-traffic-bar-fill" style="width:45%"></div></div>
+          <span class="uf-traffic-pct">45%</span>
+        </div>
+        <div class="uf-traffic-row">
+          <span class="uf-traffic-key">Paid Social</span>
+          <div class="uf-traffic-bar-wrap"><div class="uf-traffic-bar-fill" style="width:28%"></div></div>
+          <span class="uf-traffic-pct">28%</span>
+        </div>
+        <div class="uf-traffic-row">
+          <span class="uf-traffic-key">Direct/Referral</span>
+          <div class="uf-traffic-bar-wrap"><div class="uf-traffic-bar-fill" style="width:27%"></div></div>
+          <span class="uf-traffic-pct">27%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="uf-section">
+    <span class="uf-sec-label">앞으로의 계획</span>
+    <h2 class="uf-sec-title">UNFOLD는<br>계속 진화합니다</h2>
+    <div class="uf-roadmap">
+      <div class="uf-road-item">
+        <div class="uf-road-num">01 — 콘텐츠 확장</div>
+        <div class="uf-road-title">더 넓은 주제로</div>
+        <div class="uf-road-body">ESG, 리츠, 인프라 등 주제를 확장해 다양한 독자층과 소통합니다</div>
+      </div>
+      <div class="uf-road-item">
+        <div class="uf-road-num">02 — GEO 적용</div>
+        <div class="uf-road-title">AI 검색 최적화</div>
+        <div class="uf-road-body">AI 기반 검색 최적화(GEO)로 차세대 검색 환경에 선제 대응합니다</div>
+      </div>
+      <div class="uf-road-item">
+        <div class="uf-road-num">03 — 채널 파급력</div>
+        <div class="uf-road-title">영향력 확대</div>
+        <div class="uf-road-body">SNS 캠페인 강화 및 업계·동종 미디어와의 협업 프로젝트를 추진합니다</div>
+      </div>
+      <div class="uf-road-item">
+        <div class="uf-road-num">04 — 브랜드 자산화</div>
+        <div class="uf-road-title">수익모델 탐색</div>
+        <div class="uf-road-body">콘텐츠 제휴 및 뉴스레터 구독 등 장기적 수익모델을 탐색합니다</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /uf-wrap -->
+
+<!-- CLOSING (full-width) -->
+<footer class="uf-closing">
+  <div class="uf-closing-inner">
+    <p class="uf-closing-quote">
+      금융과 공간을 연결해<br>
+      시장의 맥을 짚는<br>
+      <span>업계 리딩 인사이트 플랫폼</span>으로 성장합니다
+    </p>
+    <div style="margin-bottom:1.5rem">
+      <a href="https://blog.igisam.com" target="_blank" class="uf-closing-cta">UNFOLD 방문하기 →</a>
+    </div>
+    <div class="uf-closing-contact">
+      협업 문의&nbsp;&nbsp;<a href="mailto:unfold@igisam.com">unfold@igisam.com</a>
+    </div>
+  </div>
+</footer>
+
+<div class="uf-wrap">
+  <div class="uf-footer">
+    <span>UNFOLD by IGIS Asset Management</span>
+    <span>© 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
